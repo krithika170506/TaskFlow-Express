@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaskFlow</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<form id="auth" class="card" hidden>
+  <h1>TaskFlow</h1><p>Plan together. Move cards. Ship work.</p>
+  <input name="name" placeholder="Name (for new account)">
+  <input name="email" type="email" placeholder="Email" required>
+  <input name="password" type="password" placeholder="Password (6+ characters)" required>
+  <button value="login">Log in</button><button value="register" class="ghost">Create account</button>
+</form>
+<div id="app" hidden>
+  <aside><h2>TaskFlow</h2><nav id="projects"></nav><button id="newP">+ New project</button></aside>
+  <main>
+    <header><h1 id="pname"></h1><div id="people"></div>
+      <input id="search" placeholder="Search tasks">
+      <label><input type="checkbox" id="onlyMine"> My tasks</label>
+      <button id="invite" class="ghost">Invite</button>
+      <button id="bell" class="ghost"></button>
+      <button id="theme" class="ghost">Theme</button>
+      <button id="out" class="ghost">Log out</button></header>
+    <div id="notes" class="card" hidden></div>
+    <div id="progress"><i></i></div><small id="stat"></small>
+    <section id="board"></section>
+  </main>
+</div>
+<dialog id="dlg">
+  <form id="tf">
+    <input name="title" placeholder="Task title" required>
+    <textarea name="desc" placeholder="Description"></textarea>
+    <div class="row"><select name="status"></select>
+      <select name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div>
+    <div class="row"><select name="assignee"></select><input type="date" name="due"></div>
+    <div class="row"><button>Save task</button><button type="button" id="del" class="ghost">Delete</button><button type="button" id="close" class="ghost">Close</button></div>
+  </form>
+  <div id="talk"><h3>Comments</h3><div id="comments"></div>
+    <form id="cf" class="row"><input name="msg" placeholder="Write a comment" required><button>Send</button></form></div>
+</dialog>
+<script src="/socket.io/socket.io.js"></script><script src="app.js"></script></body></html>
